@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark & Scala Job Market Data Warehouse - Enterprise Solution</title>
+    <!-- Chart.js for High-Performance Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Light Mode Palette */
+            --bg-page: #f8fafc;
+            --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
+            --header-bg: #ffffff;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+
+            /* Vibrant Brand Colors */
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --secondary: #0ea5e9;
+            --secondary-light: #e0f2fe;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --rose: #f43f5e;
+            --rose-light: #ffe4e6;
+            --purple: #8b5cf6;
+            --purple-light: #f3e8ff;
+            --teal: #14b8a6;
+            --teal-light: #ccfbf1;
+
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+            /* Chart & Table vars */
+            --chart-grid: #f1f5f9;
+            --chart-text: #64748b;
+            --table-th-bg: #f8fafc;
+            --table-hover: #f8fafc;
+            --table-border: #f1f5f9;
+            --input-bg: #ffffff;
+            --code-bg: #f8fafc;
+            --modal-bg: #ffffff;
+            --shadow: 0 2px 6px rgba(0,0,0,0.03);
+
+            /* KPI Cards */
+            --kpi-blue-bg: linear-gradient(145deg, #eff6ff, #dbeafe);
+            --kpi-blue-border: #bfdbfe;
+            --kpi-blue-text: #1e40af;
+
+            --kpi-green-bg: linear-gradient(145deg, #ecfdf5, #d1fae5);
+            --kpi-green-border: #a7f3d0;
+            --kpi-green-text: #065f46;
+
+            --kpi-purple-bg: linear-gradient(145deg, #f5f3ff, #ede9fe);
+            --kpi-purple-border: #ddd6fe;
+            --kpi-purple-text: #5b21b6;
+
+            --kpi-amber-bg: linear-gradient(145deg, #fffbeb, #fef3c7);
+            --kpi-amber-border: #fde68a;
+            --kpi-amber-text: #92400e;
+
+            --kpi-rose-bg: linear-gradient(145deg, #fff1f2, #ffe4e6);
+            --kpi-rose-border: #fecdd3;
+            --kpi-rose-text: #9f1239;
+        }
+
+        /* Dark Mode Theme */
+        [data-theme="dark"] {
+            --bg-page: #0b1120;
+            --bg-sidebar: #0f172a;
+            --bg-card: #1e293b;
+            --header-bg: #0f172a;
+            --border: #334155;
+            --border-hover: #475569;
+
+            --primary: #6366f1;
+            --primary-light: rgba(99, 102, 241, 0.15);
+            --secondary: #38bdf8;
+            --secondary-light: rgba(56, 189, 248, 0.15);
+            --success: #34d399;
+            --success-light: rgba(52, 211, 153, 0.15);
+            --warning: #fbbf24;
+            --warning-light: rgba(251, 191, 36, 0.15);
+            --rose: #fb7185;
+            --rose-light: rgba(251, 113, 133, 0.15);
+            --purple: #a78bfa;
+            --purple-light: rgba(167, 139, 250, 0.15);
+            --teal: #2dd4bf;
+            --teal-light: rgba(45, 212, 191, 0.15);
+
+            --text-dark: #f8fafc;
+            --text-body: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --chart-grid: #334155;
+            --chart-text: #94a3b8;
+            --table-th-bg: #172033;
+            --table-hover: rgba(255, 255, 255, 0.04);
+            --table-border: #334155;
+            --input-bg: #1e293b;
+            --code-bg: #0d131f;
+            --modal-bg: #1e293b;
+            --shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+            --kpi-blue-bg: linear-gradient(145deg, rgba(30, 64, 175, 0.3), rgba(30, 58, 138, 0.45));
+            --kpi-blue-border: rgba(96, 165, 250, 0.35);
+            --kpi-blue-text: #93c5fd;
+
+            --kpi-green-bg: linear-gradient(145deg, rgba(6, 95, 70, 0.3), rgba(6, 78, 59, 0.45));
+            --kpi-green-border: rgba(52, 211, 153, 0.35);
+            --kpi-green-text: #6ee7b7;
+
+            --kpi-purple-bg: linear-gradient(145deg, rgba(91, 33, 182, 0.3), rgba(76, 29, 149, 0.45));
+            --kpi-purple-border: rgba(167, 139, 250, 0.35);
+            --kpi-purple-text: #c4b5fd;
+
+            --kpi-amber-bg: linear-gradient(145deg, rgba(146, 64, 14, 0.3), rgba(120, 53, 15, 0.45));
+            --kpi-amber-border: rgba(251, 191, 36, 0.35);
+            --kpi-amber-text: #fcd34d;
+
+            --kpi-rose-bg: linear-gradient(145deg, rgba(159, 18, 57, 0.3), rgba(136, 19, 55, 0.45));
+            --kpi-rose-border: rgba(251, 113, 133, 0.35);
+            --kpi-rose-text: #fda4af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; transition: background-color 0.2s ease, border-color 0.2s ease; }
+        body { background: var(--bg-page); color: var(--text-dark); display: flex; height: 100vh; overflow: hidden; }
+
+        /* Left Sidebar */
+        aside {
+            width: 275px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.02);
+        }
+        .brand {
+            padding: 22px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+        .brand h2 { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+        .brand span { font-size: 11px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
+
+        .nav-list { list-style: none; padding: 14px 12px; flex: 1; overflow-y: auto; }
+        .nav-category { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.8px; padding: 16px 12px 6px; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--text-body);
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 4px;
+        }
+        .nav-item:hover { background: rgba(125, 125, 125, 0.08); color: var(--text-dark); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .nav-item i { font-style: normal; font-size: 17px; }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-sidebar);
+        }
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--success-light);
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .badge-live::before { content: ""; width: 7px; height: 7px; background: var(--success); border-radius: 50%; box-shadow: 0 0 6px var(--success); }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: var(--bg-page);
+        }
+
+        /* Top Header */
+        header {
+            height: 64px;
+            border-bottom: 1px solid var(--border);
+            background: var(--header-bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .header-title h1 { font-size: 19px; font-weight: 700; color: var(--text-dark); }
+        .header-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+        .pill { background: var(--input-bg); border: 1px solid var(--border); padding: 5px 12px; border-radius: 6px; color: var(--text-body); font-weight: 500; }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+        .theme-toggle-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        /* Content Views */
+        .view-content { padding: 26px 32px; max-width: 1480px; margin: 0 auto; width: 100%; display: none; }
+        .view-content.active { display: block; }
+
+        /* Colorful KPI Cards */
+        .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .kpi-card {
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid transparent;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease;
+        }
+        .kpi-card:hover { transform: translateY(-2px); }
+
+        .kpi-blue   { background: var(--kpi-blue-bg); border-color: var(--kpi-blue-border); color: var(--kpi-blue-text); }
+        .kpi-green  { background: var(--kpi-green-bg); border-color: var(--kpi-green-border); color: var(--kpi-green-text); }
+        .kpi-purple { background: var(--kpi-purple-bg); border-color: var(--kpi-purple-border); color: var(--kpi-purple-text); }
+        .kpi-amber  { background: var(--kpi-amber-bg); border-color: var(--kpi-amber-border); color: var(--kpi-amber-text); }
+        .kpi-rose   { background: var(--kpi-rose-bg); border-color: var(--kpi-rose-border); color: var(--kpi-rose-text); }
+
+        .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; }
+        .kpi-value { font-size: 30px; font-weight: 800; margin: 8px 0 4px; }
+        .kpi-sub { font-size: 12px; font-weight: 600; opacity: 0.9; }
+
+        /* Generic Cards */
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 22px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .card-header h3 { font-size: 16px; font-weight: 700; color: var(--text-dark); }
+        .card-header span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 22px; }
+
+        /* Tables */
+        .table-container { overflow-x: auto; max-height: 520px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        th { background: var(--table-th-bg); color: var(--text-muted); padding: 12px 14px; font-weight: 700; position: sticky; top: 0; z-index: 1; border-bottom: 2px solid var(--border); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 12px 14px; border-bottom: 1px solid var(--table-border); color: var(--text-body); }
+        tr:hover td { background: var(--table-hover); }
+
+        /* Colorful Tags */
+        .tag { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .tag-blue   { background: var(--secondary-light); color: var(--secondary); }
+        .tag-green  { background: var(--success-light); color: var(--success); }
+        .tag-purple { background: var(--purple-light); color: var(--purple); }
+        .tag-amber  { background: var(--warning-light); color: var(--warning); }
+        .tag-rose   { background: var(--rose-light); color: var(--rose); }
+        .tag-teal   { background: var(--teal-light); color: var(--teal); }
+        .tag-indigo { background: var(--primary-light); color: var(--primary); }
+
+        /* Buttons & Forms */
+        .btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+        }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-outline { background: var(--input-bg); border: 1px solid var(--border); color: var(--text-dark); box-shadow: none; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .btn-success { background: var(--success); color: #ffffff; box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2); }
+        .btn-success:hover { opacity: 0.92; }
+
+        input[type="text"], select, textarea {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            background: var(--bg-card);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        /* Chips */
+        .quick-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+        .chip {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text-body);
+        }
+        .chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .chip.active { background: var(--primary); color: #ffffff; border-color: var(--primary); font-weight: 600; }
+
+        /* SQL Editor */
+        .sql-editor-box {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .sql-textarea {
+            width: 100%;
+            height: 125px;
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            line-height: 1.5;
+            background: transparent;
+            border: none;
+            color: var(--text-dark);
+            resize: vertical;
+        }
+
+        /* Medallion Pipeline */
+        .pipeline-flow { display: flex; align-items: center; justify-content: space-between; margin: 26px 0; gap: 14px; }
+        .pipeline-stage {
+            flex: 1;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .pipeline-stage.active { border-color: var(--primary); box-shadow: 0 4px 15px rgba(79, 70, 229, 0.15); }
+        .stage-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .stage-desc { font-size: 12px; color: var(--text-muted); }
+        .pipeline-arrow { font-size: 24px; color: var(--text-muted); font-weight: bold; }
+
+        /* Schema Cards */
+        .schema-box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .schema-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: var(--shadow);
+        }
+        .schema-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12); }
+        .schema-card.selected { border-color: var(--primary); background: var(--primary-light); }
+        .schema-card h4 { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .modal {
+            background: var(--modal-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 90%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="brand">
+            <div class="brand-icon">⚡</div>
+            <div>
+                <h2>Spark Warehouse</h2>
+                <span>Scala & Apache Spark 3.5</span>
+            </div>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-category">Intelligence & Analytics</li>
+            <li class="nav-item active" onclick="showView('dashboard')">
+                <i>📊</i> BI Analytics Dashboard
+            </li>
+            <li class="nav-item" onclick="showView('jobs')">
+                <i>🔍</i> Job Market Explorer
+            </li>
+            <li class="nav-item" onclick="showView('sql')">
+                <i>⚡</i> Spark SQL Console
+            </li>
+            <li class="nav-item" onclick="showView('matcher')">
+                <i>🎯</i> AI Candidate Skill Matcher
+            </li>
+            <li class="nav-item" onclick="showView('benchmark')">
+                <i>💰</i> Salary Benchmark Tool
+            </li>
+            <li class="nav-item" onclick="showView('skills')">
+                <i>🔗</i> Skill Co-Occurrence
+            </li>
+            <li class="nav-item" onclick="showView('companies')">
+                <i>⚔️</i> Company Talent War
+            </li>
+
+            <li class="nav-category">Engineering & Observability</li>
+            <li class="nav-item" onclick="showView('schema')">
+                <i>🏛️</i> Kimball Star Schema
+            </li>
+            <li class="nav-item" onclick="showView('quality')">
+                <i>🛡️</i> Data Observability & Health
+            </li>
+            <li class="nav-item" onclick="showView('pipeline')">
+                <i>🔄</i> Medallion ETL Pipeline
+            </li>
+            <li class="nav-item" onclick="showView('viva')">
+                <i>🎓</i> Viva Voce & Quiz Prep
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="badge-live">Warehouse Active (10k rows)</div>
+            <div style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">Big Data & Techniques Project</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Header -->
+        <header>
+            <div class="header-title">
+                <h1 id="pageTitle">Executive BI Dashboard</h1>
+            </div>
+            <div class="header-meta">
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+                    <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+                </button>
+                <div class="pill" style="color: var(--primary); font-weight: 600;">Engine: Spark 3.5</div>
+                <div class="pill" style="color: var(--secondary); font-weight: 600;">Scala 2.12</div>
+                <div class="pill" style="color: var(--success); font-weight: 600;">Columnar Parquet</div>
+            </div>
+        </header>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 1: BI ANALYTICS DASHBOARD                                 -->
+        <!-- ============================================================== -->
+        <div id="view-dashboard" class="view-content active">
+            <!-- Colorful KPI Cards -->
+            <div class="kpi-row">
+                <div class="kpi-card kpi-blue">
+                    <div class="kpi-label">Fact Job Postings</div>
+                    <div class="kpi-value" id="kpi-jobs">10,000</div>
+                    <div class="kpi-sub">✓ Ingested, Cleansed & Partitioned</div>
+                </div>
+                <div class="kpi-card kpi-green">
+                    <div class="kpi-label">Bridge Skill Mappings</div>
+                    <div class="kpi-value" id="kpi-skills">61,181</div>
+                    <div class="kpi-sub">✓ Factless Fact Relationships</div>
+                </div>
+                <div class="kpi-card kpi-purple">
+                    <div class="kpi-label">Average Compensation</div>
+                    <div class="kpi-value" id="kpi-salary">$142,480</div>
+                    <div class="kpi-sub">Normalized to Annual USD</div>
+                </div>
+                <div class="kpi-card kpi-amber">
+                    <div class="kpi-label">Remote Work Adoption</div>
+                    <div class="kpi-value" id="kpi-remote">43.69%</div>
+                    <div class="kpi-sub">+6.1% Premium Over On-Site</div>
+                </div>
+                <div class="kpi-card kpi-rose">
+                    <div class="kpi-label">Hiring Companies</div>
+                    <div class="kpi-value" id="kpi-companies">30</div>
+                    <div class="kpi-sub">Enterprise Tech & Startups</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid 1 -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Top 10 Highest-Paying In-Demand Skills</h3>
+                        <span>Average Annual USD</span>
+                    </div>
+                    <canvas id="chartTopSkills" height="240"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Workplace Model Distribution</h3>
+                        <span>Remote vs Hybrid vs On-Site</span>
+                    </div>
+                    <canvas id="chartWorkplace" height="240"></canvas>
+                </div>
+            </div>
+
+            <!-- Charts Grid 2 -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Compensation by Seniority Tier</h3>
+                        <span>Experience Progression (USD)</span>
+                    </div>
+                    <canvas id="chartExperience" height="220"></canvas>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Job Openings by Role Category</h3>
+                        <span>Market Demand Breakdown</span>
+                    </div>
+                    <canvas id="chartRoleCat" height="220"></canvas>
+                </div>
+            </div>
+
+            <!-- Quarterly Trends -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quarterly Job Market Hiring Velocity</h3>
+                    <span>2023 - 2024 Hiring Trends</span>
+                </div>
+                <canvas id="chartQuarterly" height="180"></canvas>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 2: JOB MARKET EXPLORER (SEARCH & FILTER)                   -->
+        <!-- ============================================================== -->
+        <div id="view-jobs" class="view-content">
+            <div class="filter-bar">
+                <input type="text" id="searchJobInput" placeholder="🔍 Search title, company, or city..." style="flex: 2; min-width: 220px;" oninput="debounceJobSearch()">
+                
+                <select id="filterRoleCat" onchange="fetchJobs(1)">
+                    <option value="All">All Role Categories</option>
+                    <option value="Data Engineering">Data Engineering</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Data Analytics">Data Analytics</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Cloud & DevOps">Cloud & DevOps</option>
+                    <option value="Security">Security</option>
+                </select>
+
+                <select id="filterWorkplace" onchange="fetchJobs(1)">
+                    <option value="All">All Workplace Types</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                </select>
+
+                <select id="filterExperience" onchange="fetchJobs(1)">
+                    <option value="All">All Experience Levels</option>
+                    <option value="Entry">Entry Level</option>
+                    <option value="Mid-Senior">Mid-Senior</option>
+                    <option value="Senior">Senior</option>
+                    <option value="Lead / Principal">Lead / Principal</option>
+                </select>
+
+                <select id="filterSort" onchange="fetchJobs(1)">
+                    <option value="default">Sort: Default (Newest)</option>
+                    <option value="salary_desc">Salary: High to Low</option>
+                    <option value="salary_asc">Salary: Low to High</option>
+                    <option value="applicants_desc">Most Applicants</option>
+                </select>
+
+                <button class="btn" onclick="fetchJobs(1)">Apply</button>
+                <button class="btn btn-outline" onclick="resetFilters()">Reset</button>
+            </div>
+
+            <!-- Quick Skill Tags -->
+            <div class="quick-chips">
+                <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Quick Filter by Technology:</span>
+                <span class="chip" onclick="quickFilterSkill('Apache Spark')">🔥 Apache Spark</span>
+                <span class="chip" onclick="quickFilterSkill('Scala')">⚡ Scala</span>
+                <span class="chip" onclick="quickFilterSkill('Databricks')">🧱 Databricks</span>
+                <span class="chip" onclick="quickFilterSkill('Kafka')">📬 Kafka</span>
+                <span class="chip" onclick="quickFilterSkill('AWS')">☁️ AWS</span>
+                <span class="chip" onclick="quickFilterSkill('Python')">🐍 Python</span>
+                <span class="chip" onclick="quickFilterSkill('All')">Clear Skill Filter</span>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="table-container">
+                    <table id="jobsTable">
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Job Title</th>
+                                <th>Company</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Workplace</th>
+                                <th>Experience</th>
+                                <th>Salary (USD)</th>
+                                <th>Required Skills</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobsTableBody">
+                            <tr><td colspan="10" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading records from Gold Warehouse...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <span id="jobsCountLabel">Showing 1 - 20 of 10,000 records</span>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-outline" id="prevPageBtn" onclick="changePage(-1)">← Previous</button>
+                    <button class="btn btn-outline" id="nextPageBtn" onclick="changePage(1)">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 3: LIVE SPARK SQL CONSOLE & CATALYST EXPLAIN (UNIQUE!)     -->
+        <!-- ============================================================== -->
+        <div id="view-sql" class="view-content">
+            <div class="card" style="margin-bottom: 22px;">
+                <div class="card-header">
+                    <h3>⚡ Live Spark SQL Query Console & Catalyst Optimizer</h3>
+                    <span>Executes directly against Kimball Star Schema with Physical Plan Inspection</span>
+                </div>
+
+                <div class="quick-chips">
+                    <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Analytical Templates:</span>
+                    <button class="chip" onclick="loadQuery(1)">Top 10 Paying Skills</button>
+                    <button class="chip" onclick="loadQuery(2)">Window Dense Rank (Roles)</button>
+                    <button class="chip" onclick="loadQuery(3)">Multi-Dimensional Rollup</button>
+                    <button class="chip" onclick="loadQuery(4)">Remote Salary Premium</button>
+                    <button class="chip" onclick="loadQuery(5)">Seniority vs Compensation</button>
+                    <button class="chip" onclick="loadQuery(6)">Hiring Companies & Ratings</button>
+                </div>
+
+                <div class="sql-editor-box">
+                    <textarea id="sqlInput" class="sql-textarea" placeholder="SELECT * FROM fact_job_postings LIMIT 10;"></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn" onclick="executeSQLQuery()">▶ Run Spark SQL</button>
+                        <button class="btn btn-outline" style="border-color: var(--primary); color: var(--primary);" onclick="explainCatalystPlan()">🔍 Explain Catalyst Plan</button>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span id="sqlExecutionMeta" style="font-size: 13px; font-weight: 600; color: var(--success);"></span>
+                        <button class="btn btn-outline" onclick="exportSQLToCSV()">Download CSV</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Catalyst Explain Plan Box (Conditional) -->
+            <div id="catalystExplainBox" class="card" style="display: none; background: var(--input-bg); border-left: 4px solid var(--primary);">
+                <div class="card-header">
+                    <h3 style="color: var(--primary);">🔬 Spark Catalyst Optimizer Physical Execution Plan</h3>
+                    <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px;" onclick="document.getElementById('catalystExplainBox').style.display='none'">✕ Close</button>
+                </div>
+                <div id="catalystPlanContent" style="font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; color: var(--text-dark);"></div>
+            </div>
+
+            <!-- Query Output Table -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="table-container">
+                    <table id="sqlResultTable">
+                        <thead id="sqlResultHead"><tr><th>Status</th></tr></thead>
+                        <tbody id="sqlResultBody">
+                            <tr><td style="padding: 24px; color: var(--text-muted);">Run a query above or click any template chip to see live results.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 4: AI CANDIDATE SKILL MATCHER (SUPER UNIQUE FEATURE!)     -->
+        <!-- ============================================================== -->
+        <div id="view-matcher" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>🎯 AI Candidate Skill Matcher & Salary ROI Calculator</h3>
+                    <span>Match your technical skills against 10,000 job postings to find career opportunities & high-ROI missing skills</span>
+                </div>
+
+                <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+                    Select or customize your current skills. Our warehouse matching engine will scan all 61,181 skill links in <code>fact_job_skills</code> to compute your market fit, target compensation, and high-ROI skills.
+                </p>
+
+                <div style="margin-bottom: 18px;">
+                    <label style="font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Select Your Technical Skills:</label>
+                    <div class="quick-chips" id="candidateSkillPills">
+                        <span class="chip active" onclick="toggleCandidateSkill(this, 'Apache Spark')">Apache Spark</span>
+                        <span class="chip active" onclick="toggleCandidateSkill(this, 'Scala')">Scala</span>
+                        <span class="chip active" onclick="toggleCandidateSkill(this, 'SQL')">SQL</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Databricks')">Databricks</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Kafka')">Kafka</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'AWS')">AWS</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Python')">Python</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Delta Lake')">Delta Lake</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Docker')">Docker</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Kubernetes')">Kubernetes</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Snowflake')">Snowflake</span>
+                        <span class="chip" onclick="toggleCandidateSkill(this, 'Airflow')">Airflow</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="runCandidateMatching()">⚡ Calculate Career Match & Salary ROI</button>
+
+                <!-- Match Results Grid -->
+                <div class="kpi-row" style="margin-top: 24px;">
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-label">Market Job Matches</div>
+                        <div class="kpi-value" id="match-jobs-cnt">1,842</div>
+                        <div class="kpi-sub">Matching Postings in Warehouse</div>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-label">Average Earning Potential</div>
+                        <div class="kpi-value" id="match-avg-sal">$148,250</div>
+                        <div class="kpi-sub">Mean Annual Compensation</div>
+                    </div>
+                    <div class="kpi-card kpi-purple">
+                        <div class="kpi-label">Top Target Compensation</div>
+                        <div class="kpi-value" id="match-max-sal">$385,000</div>
+                        <div class="kpi-sub">Highest Disclosed Offer</div>
+                    </div>
+                    <div class="kpi-card kpi-amber">
+                        <div class="kpi-label">Applicant Competition</div>
+                        <div class="kpi-value" id="match-comp-cnt">226</div>
+                        <div class="kpi-sub">Avg Applicants per Job</div>
+                    </div>
+                </div>
+
+                <!-- High ROI Missing Skills Recommendations -->
+                <div class="card" style="margin-top: 14px; background: var(--input-bg); border-left: 4px solid var(--success);">
+                    <div class="card-header">
+                        <h3 style="color: var(--success);">💡 High-ROI Skills to Learn Next (Salary Boost Recommendations)</h3>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                        Based on market correlation, mastering these technologies provides the highest immediate compensation lift over your current profile:
+                    </p>
+                    <div id="roiSkillsContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 5: DATA OBSERVABILITY & HEALTH MONITOR (UNIQUE FEATURE!)  -->
+        <!-- ============================================================== -->
+        <div id="view-quality" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>🛡️ Warehouse Data Quality & Observability Monitor</h3>
+                    <span>Automated anomaly detection, completeness scoring & foreign key integrity auditing</span>
+                </div>
+
+                <div class="kpi-row">
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-label">Data Completeness Score</div>
+                        <div class="kpi-value" id="dq-completeness">98.4%</div>
+                        <div class="kpi-sub">✓ Valid Standardized Salary Rates</div>
+                    </div>
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-label">Referential Integrity</div>
+                        <div class="kpi-value" id="dq-integrity">100.0%</div>
+                        <div class="kpi-sub">✓ 0 Orphaned Foreign Keys</div>
+                    </div>
+                    <div class="kpi-card kpi-amber">
+                        <div class="kpi-label">Statistical Outliers Flagged</div>
+                        <div class="kpi-value" id="dq-outliers">18</div>
+                        <div class="kpi-sub">Z-Score &gt; 3.0 Extreme Salaries</div>
+                    </div>
+                    <div class="kpi-card kpi-purple">
+                        <div class="kpi-label">Total Facts Audited</div>
+                        <div class="kpi-value" id="dq-total-audited">10,000</div>
+                        <div class="kpi-sub">✓ 100% Parquet Schema Conformance</div>
+                    </div>
+                </div>
+
+                <h4 style="font-size: 15px; margin: 20px 0 12px;">Automated Data Warehouse Quality Rules:</h4>
+                <div class="table-container">
+                    <table id="dqRulesTable">
+                        <thead>
+                            <tr>
+                                <th>Audit Check Name</th>
+                                <th>Warehouse Scope</th>
+                                <th>Status / Verification</th>
+                                <th>Integrity Badge</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dqRulesBody">
+                            <tr><td colspan="4" style="text-align: center; padding: 20px;">Auditing warehouse...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 6: COMPANY TALENT WAR & COMPETITOR MATRIX (UNIQUE!)        -->
+        <!-- ============================================================== -->
+        <div id="view-companies" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>⚔️ Enterprise Head-to-Head Talent War Matrix</h3>
+                    <span>Compare top hiring employers side-by-side on compensation, remote openness & tech stack</span>
+                </div>
+
+                <div style="display: flex; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; align-items: center;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Company A:</label>
+                        <select id="compASelect" onchange="runCompanyComparison()" style="min-width: 200px;">
+                            <option value="Databricks" selected>Databricks</option>
+                            <option value="Snowflake Computing">Snowflake Computing</option>
+                            <option value="Amazon Web Services">Amazon Web Services</option>
+                            <option value="Google Cloud">Google Cloud</option>
+                            <option value="Stripe">Stripe</option>
+                            <option value="Netflix">Netflix</option>
+                        </select>
+                    </div>
+                    <span style="font-size: 20px; font-weight: bold; color: var(--primary); align-self: flex-end; margin-bottom: 8px;">VS</span>
+                    <div>
+                        <label style="font-size: 12px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Company B:</label>
+                        <select id="compBSelect" onchange="runCompanyComparison()" style="min-width: 200px;">
+                            <option value="Databricks">Databricks</option>
+                            <option value="Snowflake Computing" selected>Snowflake Computing</option>
+                            <option value="Amazon Web Services">Amazon Web Services</option>
+                            <option value="Google Cloud">Google Cloud</option>
+                            <option value="Stripe">Stripe</option>
+                            <option value="Netflix">Netflix</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Comparison Cards Grid -->
+                <div class="grid-2">
+                    <div class="card" id="compACard" style="border-top: 4px solid var(--primary); background: var(--input-bg);">
+                        <h3 id="compAName" style="font-size: 18px; color: var(--primary); margin-bottom: 8px;">Databricks</h3>
+                        <div id="compAStats" style="font-size: 13.5px; line-height: 1.8;"></div>
+                    </div>
+                    <div class="card" id="compBCard" style="border-top: 4px solid var(--secondary); background: var(--input-bg);">
+                        <h3 id="compBName" style="font-size: 18px; color: var(--secondary); margin-bottom: 8px;">Snowflake Computing</h3>
+                        <div id="compBStats" style="font-size: 13.5px; line-height: 1.8;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 7: SALARY BENCHMARK & PREDICTION TOOL                      -->
+        <!-- ============================================================== -->
+        <div id="view-benchmark" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>💰 Job Market Salary Benchmark & Estimator</h3>
+                    <span>Calculates compensation percentiles & competition metrics from 10,000 warehouse facts</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                    <div>
+                        <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Role Domain</label>
+                        <select id="benchRole" style="width: 100%;" onchange="runSalaryBenchmark()">
+                            <option value="Data Engineering">Data Engineering</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Cloud & DevOps">Cloud & DevOps</option>
+                            <option value="Data Analytics">Data Analytics</option>
+                            <option value="Security">Security</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Seniority Level</label>
+                        <select id="benchExp" style="width: 100%;" onchange="runSalaryBenchmark()">
+                            <option value="Entry">Entry Level</option>
+                            <option value="Mid-Senior">Mid-Senior</option>
+                            <option value="Senior" selected>Senior Level</option>
+                            <option value="Lead / Principal">Lead / Principal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px;">Workplace Model</label>
+                        <select id="benchWorkplace" style="width: 100%;" onchange="runSalaryBenchmark()">
+                            <option value="Remote" selected>Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="On-site">On-site</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="kpi-row" style="margin-top: 10px;">
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-label">25th Percentile</div>
+                        <div class="kpi-value" id="bench-p25">$135,000</div>
+                        <div class="kpi-sub">Entry Range</div>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-label">Market Median (50th)</div>
+                        <div class="kpi-value" id="bench-median">$165,000</div>
+                        <div class="kpi-sub">Target Compensation</div>
+                    </div>
+                    <div class="kpi-card kpi-purple">
+                        <div class="kpi-label">75th Percentile</div>
+                        <div class="kpi-value" id="bench-p75">$195,000</div>
+                        <div class="kpi-sub">Top Tier Compensation</div>
+                    </div>
+                    <div class="kpi-card kpi-amber">
+                        <div class="kpi-label">Applicant Competition</div>
+                        <div class="kpi-value" id="bench-applicants">228</div>
+                        <div class="kpi-sub">Average Applicants per Post</div>
+                    </div>
+                </div>
+
+                <div style="background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-top: 10px;">
+                    <h4 style="font-size: 14px; margin-bottom: 8px;">Market Analysis Summary:</h4>
+                    <p id="benchSummaryText" style="font-size: 13px; line-height: 1.6; color: var(--text-body);">
+                        For <b>Senior Data Engineering (Remote)</b>, market compensation ranges from $135,000 to $195,000 with a median target of $165,000 across surveyed listings.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 8: SKILL CO-OCCURRENCE ENGINE                             -->
+        <!-- ============================================================== -->
+        <div id="view-skills" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>🔗 Technology Co-Occurrence & Market Demand Engine</h3>
+                    <span>Analyzes which tools and frameworks are most frequently required together</span>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 18px;">
+                    <label style="font-weight: 600; font-size: 13px;">Select Primary Technology:</label>
+                    <select id="cooccurSkillSelect" onchange="runCooccurrenceAnalysis()" style="min-width: 200px;">
+                        <option value="Apache Spark" selected>Apache Spark</option>
+                        <option value="Scala">Scala</option>
+                        <option value="Databricks">Databricks</option>
+                        <option value="Kafka">Kafka</option>
+                        <option value="Python">Python</option>
+                        <option value="AWS">AWS</option>
+                        <option value="SQL">SQL</option>
+                        <option value="Delta Lake">Delta Lake</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="cooccurTable">
+                        <thead>
+                            <tr>
+                                <th>Paired Technology</th>
+                                <th>Category</th>
+                                <th>Co-Occurrence Frequency in Postings</th>
+                                <th>Correlation Strength</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cooccurTableBody">
+                            <tr><td colspan="4" style="text-align: center; padding: 20px;">Loading co-occurrences...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 9: KIMBALL STAR SCHEMA EXPLORER                           -->
+        <!-- ============================================================== -->
+        <div id="view-schema" class="view-content">
+            <div class="card" style="margin-bottom: 22px;">
+                <div class="card-header">
+                    <h3>🏛️ Kimball Star Schema Architecture</h3>
+                    <span>Click any table below to inspect its schema and preview live data rows</span>
+                </div>
+                <div class="schema-box-grid" id="schemaGrid"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 id="tablePreviewTitle">Live Table Inspector: fact_job_postings</h3>
+                    <span id="tablePreviewMeta">Showing first 25 records</span>
+                </div>
+                <div class="table-container">
+                    <table id="schemaDataTable">
+                        <thead id="schemaDataHead"></thead>
+                        <tbody id="schemaDataBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 10: MEDALLION ETL PIPELINE MANAGER                        -->
+        <!-- ============================================================== -->
+        <div id="view-pipeline" class="view-content">
+            <div class="card" style="margin-bottom: 22px;">
+                <div class="card-header">
+                    <h3>🔄 Medallion Architecture Pipeline Flow</h3>
+                    <button class="btn btn-success" id="runPipelineBtn" onclick="triggerETLPipeline()">⚡ Execute ETL Pipeline</button>
+                </div>
+
+                <div class="pipeline-flow">
+                    <div class="pipeline-stage active" id="stage-bronze">
+                        <div class="stage-title" style="color: #b45309;">🥉 Bronze Layer</div>
+                        <div class="stage-desc">Raw Ingestion & Schema Audit<br><b>10,000 Records Ingested</b></div>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-stage active" id="stage-silver">
+                        <div class="stage-title" style="color: var(--secondary);">🥈 Silver Layer</div>
+                        <div class="stage-desc">Cleansing & Salary Regex Parsing<br><b>Normalized to Annual USD</b></div>
+                    </div>
+                    <div class="pipeline-arrow">&rarr;</div>
+                    <div class="pipeline-stage active" id="stage-gold">
+                        <div class="stage-title" style="color: var(--success);">🥇 Gold Layer</div>
+                        <div class="stage-desc">Kimball Star Schema (Parquet)<br><b>1 Fact, 1 Bridge, 6 Dimensions</b></div>
+                    </div>
+                </div>
+
+                <div id="etlProgressMessage" style="font-size: 13px; color: var(--success); margin-top: 12px; font-weight: 600;">
+                    ✓ Pipeline Status: All layers synchronized and loaded in warehouse.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>ETL Execution Log Stream</h3>
+                    <span>Execution Breakdown</span>
+                </div>
+                <div id="etlLogsContainer" style="background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; color: var(--text-dark); max-height: 320px; overflow-y: auto;">
+                    <div>[2026-11-23 09:35:12] Ingesting Bronze Layer: raw_job_postings.csv (10,000 rows)... OK</div>
+                    <div>[2026-11-23 09:35:13] Silver Transformation: Cleaning strings, parsing hourly & k-notation salaries... OK</div>
+                    <div>[2026-11-23 09:35:13] Tokenizing skills array and standardizing workplace flags... OK</div>
+                    <div>[2026-11-23 09:35:14] Generating Conformed Dimensions: DimCompany, DimJobRole, DimLocation, DimDate, DimSkill... OK</div>
+                    <div>[2026-11-23 09:35:14] Constructing FactJobSkills Bridge Table (61,181 relationships)... OK</div>
+                    <div>[2026-11-23 09:35:14] Assembling FactJobPostings with BroadcastHashJoins (10,000 facts)... OK</div>
+                    <div>[2026-11-23 09:35:15] Columnar Parquet persistence complete at warehouse/gold/... OK</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 11: VIVA VOCE & QUIZ PREPARATION                          -->
+        <!-- ============================================================== -->
+        <div id="view-viva" class="view-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>🎓 Viva Voce Exam Q&A & Knowledge Cards</h3>
+                    <span>Top evaluation questions for Big Data & Techniques project defense</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="background: var(--secondary-light); border-left: 4px solid var(--secondary); padding: 16px; border-radius: 8px;">
+                        <h4 style="color: var(--secondary); margin-bottom: 6px;">Q1: Why use a Broadcast Hash Join (BHJ) in this project?</h4>
+                        <p style="font-size: 13px; color: var(--text-body); line-height: 1.6;">
+                            <b>Answer:</b> Dimension tables (like DimCompany, DimLocation, DimDate) are small (&lt;10MB). By wrapping them with <code>broadcast()</code>, Spark sends a single copy to all executor memories. The massive Fact table does not need to be shuffled across the network, eliminating expensive <b>ShuffleExchange</b> and accelerating join execution by 3x–8x!
+                        </p>
+                    </div>
+
+                    <div style="background: var(--success-light); border-left: 4px solid var(--success); padding: 16px; border-radius: 8px;">
+                        <h4 style="color: var(--success); margin-bottom: 6px;">Q2: How is the Many-to-Many relationship between Postings and Skills resolved?</h4>
+                        <p style="font-size: 13px; color: var(--text-body); line-height: 1.6;">
+                            <b>Answer:</b> We implemented a <b>Bridge / Factless Fact Table (<code>fact_job_skills</code>)</b>. Instead of repeating the job posting row (which would inflate salary metrics) or using nested arrays (which violates 1NF), the bridge table stores pairs of <code>(job_id, skill_key)</code>, allowing scalable aggregation without duplicate fact entries.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--purple-light); border-left: 4px solid var(--purple); padding: 16px; border-radius: 8px;">
+                        <h4 style="color: var(--purple); margin-bottom: 6px;">Q3: What are the 4 stages of the Spark Catalyst Optimizer?</h4>
+                        <p style="font-size: 13px; color: var(--text-body); line-height: 1.6;">
+                            <b>Answer:</b> 1) <b>Analysis:</b> Resolves table/column names against catalog. 2) <b>Logical Optimization:</b> Predicate pushdown and projection pruning. 3) <b>Physical Planning:</b> Cost model chooses join algorithms. 4) <b>Code Generation (Tungsten):</b> Generates compact Java bytecode executed on off-heap memory.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--warning-light); border-left: 4px solid var(--warning); padding: 16px; border-radius: 8px;">
+                        <h4 style="color: var(--warning); margin-bottom: 6px;">Q4: Why store Gold tables in Apache Parquet instead of CSV?</h4>
+                        <p style="font-size: 13px; color: var(--text-body); line-height: 1.6;">
+                            <b>Answer:</b> Parquet is <b>columnar</b>. Queries requesting only 2 columns read only those 2 binary blocks, skipping unused data. Snappy compression yields ~68% disk space savings, and min/max row-group statistics enable predicate pushdown (data skipping).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Job Detail Modal -->
+    <div class="modal-overlay" id="jobModal" onclick="closeJobModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                <div>
+                    <h2 id="modalJobTitle" style="font-size: 19px; color: var(--primary);">Job Title</h2>
+                    <div id="modalCompanyInfo" style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Company Name</div>
+                </div>
+                <button class="btn btn-outline" onclick="document.getElementById('jobModal').style.display='none'">✕</button>
+            </div>
+            <div id="modalJobBody" style="font-size: 13.5px; line-height: 1.6;"></div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        let currentJobsPage = 1;
+        let searchTimer = null;
+        let lastQueryRows = [];
+        let lastQueryCols = [];
+        let selectedSkillFilter = 'All';
+        let chartInstances = {};
+
+        // Theme Switcher Logic
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setTheme(newTheme);
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+
+            const iconEl = document.getElementById('themeIcon');
+            const labelEl = document.getElementById('themeLabel');
+
+            if (theme === 'dark') {
+                iconEl.innerText = '☀️';
+                labelEl.innerText = 'Light Mode';
+            } else {
+                iconEl.innerText = '🌙';
+                labelEl.innerText = 'Dark Mode';
+            }
+
+            updateChartsTheme(theme);
+        }
+
+        function updateChartsTheme(theme) {
+            const gridColor = theme === 'dark' ? '#334155' : '#f1f5f9';
+            const textColor = theme === 'dark' ? '#94a3b8' : '#64748b';
+
+            Object.values(chartInstances).forEach(chart => {
+                if (chart && chart.options && chart.options.scales) {
+                    if (chart.options.scales.x) {
+                        chart.options.scales.x.ticks.color = textColor;
+                        if (chart.options.scales.x.grid) chart.options.scales.x.grid.color = gridColor;
+                    }
+                    if (chart.options.scales.y) {
+                        chart.options.scales.y.ticks.color = textColor;
+                        if (chart.options.scales.y.grid) chart.options.scales.y.grid.color = gridColor;
+                    }
+                }
+                if (chart && chart.options && chart.options.plugins && chart.options.plugins.legend) {
+                    if (chart.options.plugins.legend.labels) {
+                        chart.options.plugins.legend.labels.color = theme === 'dark' ? '#cbd5e1' : '#334155';
+                    }
+                }
+                chart.update();
+            });
+        }
+
+        // Navigation
+        function showView(viewId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.view-content').forEach(el => el.classList.remove('active'));
+
+            const viewEl = document.getElementById('view-' + viewId);
+            if (viewEl) viewEl.classList.add('active');
+
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+
+            const titles = {
+                'dashboard': 'Executive BI Dashboard',
+                'jobs': 'Job Market Explorer & Live Search (10,000 Records)',
+                'sql': 'Interactive Spark SQL Console',
+                'matcher': 'AI Candidate Skill Matcher & Career Fit Analyzer',
+                'quality': 'Data Warehouse Observability & Anomaly Monitor',
+                'companies': 'Enterprise Talent War & Competitor Matrix',
+                'benchmark': 'Salary Benchmark & Compensation Predictor',
+                'skills': 'Technology Demand & Co-Occurrence Engine',
+                'schema': 'Kimball Star Schema Architecture',
+                'pipeline': 'Medallion ETL Pipeline Manager',
+                'viva': 'Viva Voce Exam & Knowledge Center'
+            };
+            document.getElementById('pageTitle').innerText = titles[viewId] || 'Job Market Data Warehouse';
+
+            if (viewId === 'jobs' && document.getElementById('jobsTableBody').children.length <= 1) {
+                fetchJobs(1);
+            }
+            if (viewId === 'schema') {
+                fetchSchema();
+            }
+            if (viewId === 'matcher') {
+                runCandidateMatching();
+            }
+            if (viewId === 'quality') {
+                runDataQualityAudit();
+            }
+            if (viewId === 'companies') {
+                runCompanyComparison();
+            }
+            if (viewId === 'benchmark') {
+                runSalaryBenchmark();
+            }
+            if (viewId === 'skills') {
+                runCooccurrenceAnalysis();
+            }
+        }
+
+        // Load Overview Data & Charts
+        async function loadOverview() {
+            try {
+                const res = await fetch('/api/overview');
+                const data = await res.json();
+
+                // KPIs
+                document.getElementById('kpi-jobs').innerText = data.kpis.total_jobs.toLocaleString();
+                document.getElementById('kpi-skills').innerText = data.kpis.total_skills_mapped.toLocaleString();
+                document.getElementById('kpi-salary').innerText = '$' + Number(data.kpis.avg_salary).toLocaleString();
+                document.getElementById('kpi-remote').innerText = data.kpis.remote_pct + '%';
+                if (document.getElementById('kpi-companies')) {
+                    document.getElementById('kpi-companies').innerText = data.kpis.total_companies;
+                }
+
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                const gridColor = currentTheme === 'dark' ? '#334155' : '#f1f5f9';
+                const textColor = currentTheme === 'dark' ? '#94a3b8' : '#64748b';
+
+                const colorfulBars = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#14b8a6', '#6366f1', '#ec4899', '#3b82f6'];
+
+                chartInstances.topSkills = new Chart(document.getElementById('chartTopSkills'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.top_skills.map(s => s.skill),
+                        datasets: [{
+                            label: 'Avg Salary ($)',
+                            data: data.top_skills.map(s => s.avg_sal),
+                            backgroundColor: colorfulBars,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { min: 140000, grid: { color: gridColor }, ticks: { color: textColor } },
+                            x: { grid: { display: false }, ticks: { color: textColor, font: { weight: '600' } } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                chartInstances.workplace = new Chart(document.getElementById('chartWorkplace'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.workplace.map(w => w.type),
+                        datasets: [{
+                            data: data.workplace.map(w => w.pct),
+                            backgroundColor: ['#10b981', '#0ea5e9', '#8b5cf6'],
+                            borderWidth: 3,
+                            borderColor: currentTheme === 'dark' ? '#1e293b' : '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, font: { weight: '600' } } }
+                        }
+                    }
+                });
+
+                chartInstances.experience = new Chart(document.getElementById('chartExperience'), {
+                    type: 'bar',
+                    data: {
+                        labels: data.experience.map(e => e.level),
+                        datasets: [{
+                            label: 'Avg Salary ($)',
+                            data: data.experience.map(e => e.avg_sal),
+                            backgroundColor: ['#93c5fd', '#60a5fa', '#3b82f6', '#1d4ed8'],
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { grid: { color: gridColor }, ticks: { color: textColor } },
+                            x: { grid: { display: false }, ticks: { color: textColor, font: { weight: '600' } } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                chartInstances.roleCat = new Chart(document.getElementById('chartRoleCat'), {
+                    type: 'pie',
+                    data: {
+                        labels: data.role_categories.map(r => r.category),
+                        datasets: [{
+                            label: 'Job Postings Count',
+                            data: data.role_categories.map(r => r.count),
+                            backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6'],
+                            borderWidth: 2,
+                            borderColor: currentTheme === 'dark' ? '#1e293b' : '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, font: { size: 11 } } }
+                        }
+                    }
+                });
+
+                chartInstances.quarterly = new Chart(document.getElementById('chartQuarterly'), {
+                    type: 'line',
+                    data: {
+                        labels: (data.quarterly || []).map(q => q.period),
+                        datasets: [{
+                            label: 'Quarterly Postings',
+                            data: (data.quarterly || []).map(q => q.jobs),
+                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(79, 70, 229, 0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#4f46e5',
+                            pointRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { grid: { color: gridColor }, ticks: { color: textColor } },
+                            x: { grid: { display: false }, ticks: { color: textColor } }
+                        }
+                    }
+                });
+
+            } catch (err) {
+                console.error("Error loading overview:", err);
+            }
+        }
+
+        // Job Market Explorer
+        function debounceJobSearch() {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => fetchJobs(1), 300);
+        }
+
+        function quickFilterSkill(skillName) {
+            selectedSkillFilter = skillName;
+            document.querySelectorAll('.quick-chips .chip').forEach(c => {
+                c.classList.toggle('active', c.innerText.includes(skillName) && skillName !== 'All');
+            });
+            fetchJobs(1);
+        }
+
+        async function fetchJobs(page = 1) {
+            currentJobsPage = page;
+            const q = document.getElementById('searchJobInput').value;
+            const role_cat = document.getElementById('filterRoleCat').value;
+            const workplace = document.getElementById('filterWorkplace').value;
+            const experience = document.getElementById('filterExperience').value;
+            const sort_by = document.getElementById('filterSort').value;
+
+            const url = `/api/jobs?page=${page}&page_size=20&q=${encodeURIComponent(q)}&role_category=${encodeURIComponent(role_cat)}&workplace=${encodeURIComponent(workplace)}&experience_level=${encodeURIComponent(experience)}&skill=${encodeURIComponent(selectedSkillFilter)}&sort_by=${encodeURIComponent(sort_by)}`;
+            
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+
+                const tbody = document.getElementById('jobsTableBody');
+                if (!data.jobs || data.jobs.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 24px; color: var(--text-muted);">No matching job postings found.</td></tr>';
+                    document.getElementById('jobsCountLabel').innerText = '0 records found';
+                    return;
+                }
+
+                tbody.innerHTML = data.jobs.map(j => `
+                    <tr>
+                        <td style="font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--primary);">${j.job_id}</td>
+                        <td><b>${j.job_title}</b></td>
+                        <td>${j.company_name} <span style="font-size: 11px; color: #d97706;">⭐${j.company_rating}</span></td>
+                        <td><span class="tag tag-blue">${j.role_category}</span></td>
+                        <td>${j.city}, ${j.country}</td>
+                        <td><span class="tag ${j.workplace_type === 'Remote' ? 'tag-green' : (j.workplace_type === 'Hybrid' ? 'tag-purple' : 'tag-amber')}">${j.workplace_type}</span></td>
+                        <td>${j.experience_level}</td>
+                        <td><b>${j.avg_salary_usd ? '$' + Number(j.avg_salary_usd).toLocaleString() : '<span style="color: var(--text-muted);">Not Disclosed</span>'}</b></td>
+                        <td>
+                            ${(j.skills || []).slice(0, 3).map(s => `<span class="tag tag-indigo" style="margin-right: 3px;">${s}</span>`).join('')}
+                            ${(j.skills || []).length > 3 ? `<span style="font-size: 11px; color: var(--text-muted);">+${j.skills.length - 3}</span>` : ''}
+                        </td>
+                        <td><button class="btn btn-outline" style="padding: 4px 10px; font-size: 11px;" onclick="viewJobDetails('${j.job_id}')">Details</button></td>
+                    </tr>
+                `).join('');
+
+                const startIdx = (page - 1) * 20 + 1;
+                const endIdx = Math.min(page * 20, data.total);
+                document.getElementById('jobsCountLabel').innerText = `Showing ${startIdx} - ${endIdx} of ${data.total.toLocaleString()} records`;
+
+                document.getElementById('prevPageBtn').disabled = page <= 1;
+                document.getElementById('nextPageBtn').disabled = page >= data.total_pages;
+
+            } catch (err) {
+                console.error("Error fetching jobs:", err);
+            }
+        }
+
+        function changePage(delta) {
+            fetchJobs(currentJobsPage + delta);
+        }
+
+        function resetFilters() {
+            document.getElementById('searchJobInput').value = '';
+            document.getElementById('filterRoleCat').value = 'All';
+            document.getElementById('filterWorkplace').value = 'All';
+            document.getElementById('filterExperience').value = 'All';
+            document.getElementById('filterSort').value = 'default';
+            selectedSkillFilter = 'All';
+            document.querySelectorAll('.quick-chips .chip').forEach(c => c.classList.remove('active'));
+            fetchJobs(1);
+        }
+
+        async function viewJobDetails(jobId) {
+            try {
+                const res = await fetch(`/api/job-detail?id=${jobId}`);
+                const data = await res.json();
+                const j = data.job;
+
+                document.getElementById('modalJobTitle').innerText = j.job_title;
+                document.getElementById('modalCompanyInfo').innerText = `${j.company_name} • ${j.industry} • ${j.company_size} • Rating: ⭐ ${j.company_rating}`;
+
+                const skillsHtml = (j.skills || []).map(s => `<span class="tag tag-indigo" style="margin: 3px; font-size: 12px; padding: 4px 8px;">${s.skill_name} (${s.skill_category})</span>`).join(' ');
+
+                document.getElementById('modalJobBody').innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; background: var(--input-bg); padding: 18px; border-radius: 10px; border: 1px solid var(--border);">
+                        <div><b>Location:</b> ${j.city}, ${j.country} (${j.region})</div>
+                        <div><b>Workplace:</b> <span class="tag tag-green">${j.workplace_type}</span></div>
+                        <div><b>Experience Required:</b> ${j.years_of_experience} years (${j.experience_level})</div>
+                        <div><b>Employment Type:</b> ${j.employment_type}</div>
+                        <div><b>Compensation:</b> <span style="font-weight: 700; color: var(--success);">${j.avg_salary_usd ? '$' + Number(j.avg_salary_usd).toLocaleString() + ' / year' : 'Not Disclosed'}</span></div>
+                        <div><b>Applicants Volume:</b> ${j.applicants_count} applicants</div>
+                        <div><b>Posting Date:</b> ${j.posted_date}</div>
+                        <div><b>Grain Identifier:</b> <span style="font-family: var(--font-mono);">${j.job_id}</span></div>
+                    </div>
+                    <h4 style="margin: 16px 0 8px; font-size: 14px;">Required Technical Proficiencies:</h4>
+                    <div style="margin-bottom: 16px;">${skillsHtml}</div>
+                    <h4 style="margin: 16px 0 8px; font-size: 14px;">Role Profile & Architecture Context:</h4>
+                    <p style="color: var(--text-body); font-size: 13.5px; line-height: 1.6;">
+                        We are seeking a high-impact <b>${j.job_title}</b> to architect scalable data warehousing solutions on our Apache Spark infrastructure.
+                        The engineer will lead distributed pipeline construction, oversee Kimball Star Schema curation, and optimize Spark physical execution plans (Broadcast joins, partition coalescing).
+                    </p>
+                `;
+
+                document.getElementById('jobModal').style.display = 'flex';
+            } catch (err) {
+                console.error("Error viewing job:", err);
+            }
+        }
+
+        function closeJobModal(e) {
+            document.getElementById('jobModal').style.display = 'none';
+        }
+
+        // Spark SQL Console & Catalyst Explain
+        const preloadedQueries = {
+            1: `-- Top 10 Highest-Paying In-Demand Skills\nSELECT \n  s.skill_name,\n  s.skill_category,\n  COUNT(DISTINCT f.job_id) AS total_jobs,\n  ROUND(AVG(f.avg_salary_usd), 2) AS avg_salary_usd,\n  ROUND(MIN(f.min_salary_usd), 2) AS min_sal,\n  ROUND(MAX(f.max_salary_usd), 2) AS max_sal\nFROM fact_job_postings f\nJOIN fact_job_skills js ON f.job_id = js.job_id\nJOIN dim_skill s ON js.skill_key = s.skill_key\nWHERE f.is_salary_disclosed = 1\nGROUP BY s.skill_name, s.skill_category\nHAVING COUNT(DISTINCT f.job_id) >= 20\nORDER BY avg_salary_usd DESC\nLIMIT 10;`,
+            2: `-- Window Dense Rank: Top 3 Paying Roles per Category\nWITH RankedRoles AS (\n  SELECT \n    r.role_category,\n    r.job_title,\n    ROUND(AVG(f.avg_salary_usd), 2) AS avg_salary,\n    COUNT(f.posting_key) AS postings_count,\n    DENSE_RANK() OVER (PARTITION BY r.role_category ORDER BY AVG(f.avg_salary_usd) DESC) as rnk\n  FROM fact_job_postings f\n  JOIN dim_job_role r ON f.role_key = r.role_key\n  WHERE f.is_salary_disclosed = 1\n  GROUP BY r.role_category, r.job_title\n)\nSELECT role_category, job_title, avg_salary, postings_count, rnk\nFROM RankedRoles\nWHERE rnk <= 3\nORDER BY role_category, rnk;`,
+            3: `-- Multi-Dimensional Rollup: Region -> Country -> Summary\nSELECT \n  COALESCE(l.region, 'Global Total') AS region,\n  COALESCE(l.country, 'All Countries') AS country,\n  COUNT(f.posting_key) AS total_jobs,\n  ROUND(AVG(f.avg_salary_usd), 2) AS avg_compensation_usd,\n  SUM(f.applicants_count) AS total_applicants\nFROM fact_job_postings f\nJOIN dim_location l ON f.location_key = l.location_key\nGROUP BY l.region, l.country\nORDER BY total_jobs DESC;`,
+            4: `-- Remote vs Hybrid vs On-site Market Share & Premium\nSELECT \n  f.workplace_type,\n  COUNT(f.posting_key) AS total_jobs,\n  ROUND(COUNT(f.posting_key) * 100.0 / (SELECT COUNT(*) FROM fact_job_postings), 2) AS market_share_pct,\n  ROUND(AVG(f.avg_salary_usd), 2) AS avg_annual_salary,\n  ROUND(AVG(f.applicants_count), 1) AS avg_applicants\nFROM fact_job_postings f\nGROUP BY f.workplace_type\nORDER BY total_jobs DESC;`,
+            5: `-- Seniority Level vs Compensation Curve\nSELECT \n  e.experience_level,\n  COUNT(f.posting_key) AS total_jobs,\n  ROUND(AVG(f.avg_salary_usd), 2) AS avg_salary,\n  ROUND(MIN(f.min_salary_usd), 2) AS min_salary,\n  ROUND(MAX(f.max_salary_usd), 2) AS max_salary\nFROM fact_job_postings f\nJOIN dim_experience e ON f.experience_key = e.experience_key\nWHERE f.is_salary_disclosed = 1\nGROUP BY e.experience_level\nORDER BY avg_salary DESC;`,
+            6: `-- Top Hiring Companies by Volume & Rating\nSELECT \n  c.company_name,\n  c.industry,\n  c.rating,\n  COUNT(f.posting_key) AS jobs_posted,\n  ROUND(AVG(f.avg_salary_usd), 2) AS avg_compensation\nFROM fact_job_postings f\nJOIN dim_company c ON f.company_key = c.company_key\nGROUP BY c.company_name, c.industry, c.rating\nORDER BY jobs_posted DESC\nLIMIT 10;`
+        };
+
+        function loadQuery(queryId) {
+            document.getElementById('sqlInput').value = preloadedQueries[queryId] || '';
+            executeSQLQuery();
+        }
+
+        async function executeSQLQuery() {
+            const query = document.getElementById('sqlInput').value.trim();
+            if (!query) return;
+
+            document.getElementById('sqlExecutionMeta').innerText = 'Executing query on Spark engine...';
+
+            try {
+                const res = await fetch('/api/sql', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+                const data = await res.json();
+
+                if (!data.success) {
+                    alert("SQL Error: " + data.error);
+                    document.getElementById('sqlExecutionMeta').innerText = 'Query Failed';
+                    return;
+                }
+
+                lastQueryCols = data.columns;
+                lastQueryRows = data.rows;
+
+                document.getElementById('sqlExecutionMeta').innerText = `✓ ${data.row_count} rows in ${data.execution_time_ms} ms ${data.truncated ? '(first 500 shown)' : ''}`;
+
+                const headHtml = '<tr>' + data.columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
+                document.getElementById('sqlResultHead').innerHTML = headHtml;
+
+                const bodyHtml = data.rows.map(row => '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>').join('');
+                document.getElementById('sqlResultBody').innerHTML = bodyHtml;
+
+            } catch (err) {
+                console.error("SQL query error:", err);
+                document.getElementById('sqlExecutionMeta').innerText = 'Execution Error';
+            }
+        }
+
+        async function explainCatalystPlan() {
+            const query = document.getElementById('sqlInput').value.trim();
+            try {
+                const res = await fetch(`/api/explain-query?query=${encodeURIComponent(query)}`);
+                const data = await res.json();
+
+                let explainText = `=======================================================================\n`;
+                explainText += ` SPARK CATALYST OPTIMIZER PHYSICAL PLAN & DAG BREAKDOWN\n`;
+                explainText += `=======================================================================\n\n`;
+
+                data.stages.forEach(s => {
+                    explainText += `--- [${s.stage}] ---\n${s.code}\n\n`;
+                });
+
+                explainText += `--- [CATALYST OPTIMIZATIONS DETECTED] ---\n`;
+                data.optimizations_detected.forEach(opt => {
+                    explainText += `* ${opt}\n`;
+                });
+
+                document.getElementById('catalystPlanContent').innerText = explainText;
+                document.getElementById('catalystExplainBox').style.display = 'block';
+                document.getElementById('catalystExplainBox').scrollIntoView({ behavior: 'smooth' });
+
+            } catch (err) {
+                console.error("Explain plan error:", err);
+            }
+        }
+
+        function exportSQLToCSV() {
+            if (!lastQueryRows || lastQueryRows.length === 0) {
+                alert("No query results available to download.");
+                return;
+            }
+            let csvContent = "data:text/csv;charset=utf-8," + [lastQueryCols.join(","), ...lastQueryRows.map(e => e.join(","))].join("\n");
+            let encodedUri = encodeURI(csvContent);
+            let link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "spark_query_results.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // AI Candidate Skill Matcher
+        function toggleCandidateSkill(element, skillName) {
+            element.classList.toggle('active');
+            runCandidateMatching();
+        }
+
+        async function runCandidateMatching() {
+            const activeChips = Array.from(document.querySelectorAll('#candidateSkillPills .chip.active')).map(c => c.innerText.trim());
+            const skillsParam = activeChips.join(',');
+
+            try {
+                const res = await fetch(`/api/skill-matcher?skills=${encodeURIComponent(skillsParam)}`);
+                const data = await res.json();
+
+                document.getElementById('match-jobs-cnt').innerText = (data.stats.total_matching_jobs || 0).toLocaleString();
+                document.getElementById('match-avg-sal').innerText = '$' + Number(data.stats.avg_earning_potential || 0).toLocaleString();
+                document.getElementById('match-max-sal').innerText = '$' + Number(data.stats.max_salary || 0).toLocaleString();
+                document.getElementById('match-comp-cnt').innerText = data.stats.avg_competition || 0;
+
+                const roiBox = document.getElementById('roiSkillsContainer');
+                roiBox.innerHTML = data.recommended_roi_skills.map(sk => `
+                    <div style="background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <b>${sk.skill_name}</b>
+                            <span class="tag tag-green">+${sk.salary_lift > 0 ? '$' + Number(sk.salary_lift).toLocaleString() : 'Top Comp'}</span>
+                        </div>
+                        <div style="font-size: 11px; color: var(--text-muted);">${sk.skill_category}</div>
+                        <div style="font-size: 12px; margin-top: 6px; color: var(--primary);">Average Salary: <b>$${Number(sk.boosted_avg_salary).toLocaleString()}</b></div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error("Candidate matching error:", err);
+            }
+        }
+
+        // Data Observability & Quality Audit
+        async function runDataQualityAudit() {
+            try {
+                const res = await fetch('/api/data-quality');
+                const data = await res.json();
+
+                document.getElementById('dq-completeness').innerText = data.completeness_score + '%';
+                document.getElementById('dq-integrity').innerText = data.referential_integrity + '%';
+                document.getElementById('dq-outliers').innerText = data.salary_outliers;
+                document.getElementById('dq-total-audited').innerText = data.total_facts_audited.toLocaleString();
+
+                const tbody = document.getElementById('dqRulesBody');
+                tbody.innerHTML = data.audit_checks.map(c => `
+                    <tr>
+                        <td><b>${c.check}</b></td>
+                        <td>Warehouse Gold Fact & Dimensions</td>
+                        <td>${c.status}</td>
+                        <td><span class="tag ${c.badge === 'SUCCESS' ? 'tag-green' : (c.badge === 'WARNING' ? 'tag-amber' : 'tag-blue')}">${c.badge}</span></td>
+                    </tr>
+                `).join('');
+
+            } catch (err) {
+                console.error("Data quality audit error:", err);
+            }
+        }
+
+        // Company Comparison Matrix
+        async function runCompanyComparison() {
+            const compA = document.getElementById('compASelect').value;
+            const compB = document.getElementById('compBSelect').value;
+
+            try {
+                const res = await fetch(`/api/company-compare?comp1=${encodeURIComponent(compA)}&comp2=${encodeURIComponent(compB)}`);
+                const data = await res.json();
+
+                const ca = data.company_a;
+                const cb = data.company_b;
+
+                document.getElementById('compAName').innerText = ca.company_name;
+                document.getElementById('compAStats').innerHTML = `
+                    <div><b>Industry:</b> ${ca.industry} (${ca.company_size || 'Enterprise'})</div>
+                    <div><b>Employer Rating:</b> ⭐ ${ca.rating} / 5.0</div>
+                    <div><b>Average Compensation:</b> <span style="color: var(--primary); font-weight: 700;">$${Number(ca.avg_sal).toLocaleString()} / year</span></div>
+                    <div><b>Job Postings Volume:</b> ${ca.total_jobs} active openings</div>
+                    <div><b>Remote Work Openness:</b> <span class="tag tag-green">${ca.remote_pct}% Remote</span></div>
+                    <div style="margin-top: 10px;"><b>Top Required Tech Skills:</b><br>
+                        ${(ca.top_skills || []).map(s => `<span class="tag tag-indigo" style="margin: 2px;">${s}</span>`).join(' ')}
+                    </div>
+                `;
+
+                document.getElementById('compBName').innerText = cb.company_name;
+                document.getElementById('compBStats').innerHTML = `
+                    <div><b>Industry:</b> ${cb.industry} (${cb.company_size || 'Enterprise'})</div>
+                    <div><b>Employer Rating:</b> ⭐ ${cb.rating} / 5.0</div>
+                    <div><b>Average Compensation:</b> <span style="color: var(--secondary); font-weight: 700;">$${Number(cb.avg_sal).toLocaleString()} / year</span></div>
+                    <div><b>Job Postings Volume:</b> ${cb.total_jobs} active openings</div>
+                    <div><b>Remote Work Openness:</b> <span class="tag tag-green">${cb.remote_pct}% Remote</span></div>
+                    <div style="margin-top: 10px;"><b>Top Required Tech Skills:</b><br>
+                        ${(cb.top_skills || []).map(s => `<span class="tag tag-blue" style="margin: 2px;">${s}</span>`).join(' ')}
+                    </div>
+                `;
+
+            } catch (err) {
+                console.error("Company compare error:", err);
+            }
+        }
+
+        // Salary Benchmark Tool
+        async function runSalaryBenchmark() {
+            const role = document.getElementById('benchRole').value;
+            const exp = document.getElementById('benchExp').value;
+            const wp = document.getElementById('benchWorkplace').value;
+
+            try {
+                const res = await fetch(`/api/benchmark?role_category=${encodeURIComponent(role)}&experience_level=${encodeURIComponent(exp)}&workplace=${encodeURIComponent(wp)}`);
+                const d = await res.json();
+
+                document.getElementById('bench-p25').innerText = '$' + Number(d.p25).toLocaleString();
+                document.getElementById('bench-median').innerText = '$' + Number(d.median).toLocaleString();
+                document.getElementById('bench-p75').innerText = '$' + Number(d.p75).toLocaleString();
+                document.getElementById('bench-applicants').innerText = d.avg_applicants;
+
+                document.getElementById('benchSummaryText').innerHTML = `
+                    Across <b>${d.sample_size.toLocaleString()} postings</b> in the warehouse matching <b>${exp} ${role} (${wp})</b>, 
+                    the average compensation is <b>$${Number(d.average_salary).toLocaleString()}</b>, with 50% of offers landing between 
+                    <b>$${Number(d.p25).toLocaleString()}</b> and <b>$${Number(d.p75).toLocaleString()}</b>.
+                `;
+            } catch (err) {
+                console.error("Error benchmarking salary:", err);
+            }
+        }
+
+        // Skill Co-Occurrence Engine
+        async function runCooccurrenceAnalysis() {
+            const skill = document.getElementById('cooccurSkillSelect').value;
+            try {
+                const res = await fetch(`/api/skill-cooccurrence?skill=${encodeURIComponent(skill)}`);
+                const data = await res.json();
+
+                const maxFreq = data.co_occurring_skills[0] ? data.co_occurring_skills[0].frequency : 1;
+                const tbody = document.getElementById('cooccurTableBody');
+
+                tbody.innerHTML = data.co_occurring_skills.map(s => {
+                    const pct = Math.round((s.frequency / maxFreq) * 100);
+                    return `
+                        <tr>
+                            <td><b>${s.skill}</b></td>
+                            <td><span class="tag tag-blue">${s.category}</span></td>
+                            <td>${s.frequency.toLocaleString()} postings</td>
+                            <td style="width: 250px;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <div style="flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden;">
+                                        <div style="width: ${pct}%; height: 100%; background: linear-gradient(90deg, #4f46e5, #0ea5e9); border-radius: 999px;"></div>
+                                    </div>
+                                    <span style="font-size: 11px; font-weight: 700; color: var(--primary);">${pct}%</span>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                console.error("Error running co-occurrence:", err);
+            }
+        }
+
+        // Kimball Star Schema Explorer
+        async function fetchSchema() {
+            try {
+                const res = await fetch('/api/schema');
+                const data = await res.json();
+
+                const grid = document.getElementById('schemaGrid');
+                grid.innerHTML = data.tables.map(t => `
+                    <div class="schema-card ${t.name === 'fact_job_postings' ? 'selected' : ''}" onclick="selectSchemaTable('${t.name}', this)">
+                        <h4>
+                            <span style="color: ${t.color};">${t.name}</span>
+                            <span class="tag tag-blue">${t.type.split(' ')[0]}</span>
+                        </h4>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">${t.grain}</div>
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-dark);">${t.row_count.toLocaleString()} rows • ${t.columns.length} columns</div>
+                    </div>
+                `).join('');
+
+                selectSchemaTable('fact_job_postings', null);
+
+            } catch (err) {
+                console.error("Error fetching schema:", err);
+            }
+        }
+
+        async function selectSchemaTable(tableName, cardElement) {
+            if (cardElement) {
+                document.querySelectorAll('.schema-card').forEach(c => c.classList.remove('selected'));
+                cardElement.classList.add('selected');
+            }
+
+            document.getElementById('tablePreviewTitle').innerText = `Live Table Inspector: ${tableName}`;
+            document.getElementById('tablePreviewMeta').innerText = 'Fetching live warehouse records...';
+
+            try {
+                const res = await fetch(`/api/table-data?table=${tableName}&limit=25`);
+                const data = await res.json();
+
+                document.getElementById('tablePreviewMeta').innerText = `Displaying 25 of ${data.total_rows.toLocaleString()} total rows`;
+
+                const thead = '<tr>' + data.columns.map(c => `<th>${c}</th>`).join('') + '</tr>';
+                document.getElementById('schemaDataHead').innerHTML = thead;
+
+                const tbody = data.rows.map(r => '<tr>' + r.map(cell => `<td>${cell}</td>`).join('') + '</tr>').join('');
+                document.getElementById('schemaDataBody').innerHTML = tbody;
+
+            } catch (err) {
+                console.error("Error loading table data:", err);
+            }
+        }
+
+        // Medallion ETL Trigger
+        async function triggerETLPipeline() {
+            const btn = document.getElementById('runPipelineBtn');
+            btn.disabled = true;
+            btn.innerText = '⏳ Executing Pipeline...';
+
+            const logBox = document.getElementById('etlLogsContainer');
+            logBox.innerHTML = '<div>[*] Starting Medallion ETL Job on Apache Spark Engine...</div>';
+
+            try {
+                const res = await fetch('/api/run-etl', { method: 'POST' });
+                const data = await res.json();
+
+                for (let s of data.steps) {
+                    await new Promise(r => setTimeout(r, 400));
+                    logBox.innerHTML += `<div>[✓] Stage ${s.step}: ${s.name} - ${s.records.toLocaleString()} rows processed in ${s.duration} (${s.status})</div>`;
+                }
+
+                logBox.innerHTML += `<div style="color: var(--success); font-weight: bold; margin-top: 8px;">[COMPLETED] ${data.message}</div>`;
+                document.getElementById('etlProgressMessage').innerText = '✓ Success: All warehouse layers refreshed and persisted to Parquet.';
+
+            } catch (err) {
+                logBox.innerHTML += '<div style="color: var(--rose);">[!] Pipeline execution error.</div>';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = '⚡ Execute ETL Pipeline';
+            }
+        }
+
+        // Initial Boot
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadOverview();
+            loadQuery(1);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+{
+  "top_skills": [
+    {
+      "skill": "Hive",
+      "category": "Big Data & Distributed Systems",
+      "jobs": 1015,
+      "avg_sal": 152436.98,
+      "min_sal": 23000.0,
+      "max_sal": 407000.0
+    },
+    {
+      "skill": "Airflow",
+      "category": "Big Data & Distributed Systems",
+      "jobs": 1030,
+      "avg_sal": 150643.94,
+      "min_sal": 23000.0,
+      "max_sal": 407000.0
+    },
+    {
+      "skill": "Flink",
+      "category": "Big Data & Distributed Systems",
+      "jobs": 1010,
+      "avg_sal": 149871.42,
+      "min_sal": 24000.0,
+      "max_sal": 407992.0
+    },
+    {
+      "skill": "Deep Learning",
+      "category": "AI & Data Science",
+      "jobs": 847,
+      "avg_sal": 148480.7,
+      "min_sal": 23000.0,
+      "max_sal": 385000.0
+    },
+    {
+      "skill": "Databricks",
+      "category": "Big Data & Distributed Systems",
+      "jobs": 1068,
+      "avg_sal": 148376.97,
+      "min_sal": 24000.0,
+      "max_sal": 407000.0
+    },
+    {
+      "skill": "NoSQL",
+      "category": "Tools & Frameworks",
+      "jobs": 967,
+      "avg_sal": 148288.16,
+      "min_sal": 24000.0,
+      "max_sal": 407000.0
+    },
+    {
+      "skill": "Delta Lake",
+      "category": "Big Data & Distributed Systems",
+      "jobs": 1041,
+      "avg_sal": 148063.02,
+      "min_sal": 23000.0,
+      "max_sal": 407992.0
+    },
+    {
+      "skill": "Machine Learning",
+      "category": "AI & Data Science",
+      "jobs": 820,
+      "avg_sal": 148027.06,
+      "min_sal": 25000.0,
+      "max_sal": 347000.0
+    },
+    {
+      "skill": "R",
+      "category": "Tools & Frameworks",
+      "jobs": 819,
+      "avg_sal": 147869.51,
+      "min_sal": 24000.0,
+      "max_sal": 380000.0
+    },
+    {
+      "skill": "Hadoop",
+      "category": "Big Data & Distributed Systems",
+      "jobs": 1022,
+      "avg_sal": 147840.46,
+      "min_sal": 24000.0,
+      "max_sal": 407000.0
+    }
+  ],
+  "ranked_roles": [
+    {
+      "category": "Cloud & DevOps",
+      "title": "Staff Devops / Sre Engineer",
+      "avg_sal": 181849.62,
+      "count": 67,
+      "rank": 1
+    },
+    {
+      "category": "Cloud & DevOps",
+      "title": "Lead Devops / Sre Engineer",
+      "avg_sal": 177065.79,
+      "count": 72,
+      "rank": 2
+    },
+    {
+      "category": "Cloud & DevOps",
+      "title": "Senior Devops / Sre Engineer",
+      "avg_sal": 174955.61,
+      "count": 70,
+      "rank": 3
+    },
+    {
+      "category": "Data Analytics",
+      "title": "Senior Business Intelligence Analyst",
+      "avg_sal": 169825.98,
+      "count": 469,
+      "rank": 1
+    },
+    {
+      "category": "Data Analytics",
+      "title": "Junior Data Analyst",
+      "avg_sal": 75016.35,
+      "count": 465,
+      "rank": 2
+    },
+    {
+      "category": "Data Engineering",
+      "title": "Lead Data Architect",
+      "avg_sal": 239317.73,
+      "count": 463,
+      "rank": 1
+    },
+    {
+      "category": "Data Engineering",
+      "title": "Streaming Systems Engineer",
+      "avg_sal": 175186.4,
+      "count": 193,
+      "rank": 2
+    },
+    {
+      "category": "Data Engineering",
+      "title": "Lead Streaming Systems Engineer",
+      "avg_sal": 172502.09,
+      "count": 86,
+      "rank": 3
+    },
+    {
+      "category": "Data Science",
+      "title": "Principal Ai Research Scientist",
+      "avg_sal": 181034.57,
+      "count": 84,
+      "rank": 1
+    },
+    {
+      "category": "Data Science",
+      "title": "Lead Ai Research Scientist",
+      "avg_sal": 177816.12,
+      "count": 71,
+      "rank": 2
+    },
+    {
+      "category": "Data Science",
+      "title": "Staff Ai Research Scientist",
+      "avg_sal": 175064.93,
+      "count": 55,
+      "rank": 3
+    },
+    {
+      "category": "Security",
+      "title": "Cybersecurity Data Analyst",
+      "avg_sal": 121419.76,
+      "count": 321,
+      "rank": 1
+    },
+    {
+      "category": "Security",
+      "title": "Associate Cybersecurity Data Analyst",
+      "avg_sal": 119725.66,
+      "count": 148,
+      "rank": 2
+    },
+    {
+      "category": "Software Engineering",
+      "title": "Senior Distributed Systems Engineer",
+      "avg_sal": 170400.25,
+      "count": 473,
+      "rank": 1
+    },
+    {
+      "category": "Software Engineering",
+      "title": "Associate Full Stack Software Engineer",
+      "avg_sal": 122991.89,
+      "count": 173,
+      "rank": 2
+    },
+    {
+      "category": "Software Engineering",
+      "title": "Associate Backend Scala Developer",
+      "avg_sal": 121800.98,
+      "count": 174,
+      "rank": 3
+    }
+  ],
+  "workplace_dynamics": [
+    {
+      "workplace": "Remote",
+      "jobs": 4369,
+      "market_pct": 43.69,
+      "avg_sal": 147131.68,
+      "avg_applicants": 228.8
+    },
+    {
+      "workplace": "Hybrid",
+      "jobs": 2860,
+      "market_pct": 28.6,
+      "avg_sal": 138627.28,
+      "avg_applicants": 224.0
+    },
+    {
+      "workplace": "On-site",
+      "jobs": 2771,
+      "market_pct": 27.71,
+      "avg_sal": 138714.3,
+      "avg_applicants": 228.3
+    }
+  ],
+  "regional_distribution": [
+    {
+      "region": "North America",
+      "jobs": 4484,
+      "avg_sal": 164181.99,
+      "applicants": 1008941
+    },
+    {
+      "region": "Global Remote",
+      "jobs": 2065,
+      "avg_sal": 155797.58,
+      "applicants": 474367
+    },
+    {
+      "region": "Asia-Pacific",
+      "jobs": 1511,
+      "avg_sal": 63021.06,
+      "applicants": 344218
+    },
+    {
+      "region": "International",
+      "jobs": 978,
+      "avg_sal": 143647.53,
+      "applicants": 229892
+    },
+    {
+      "region": "Europe",
+      "jobs": 962,
+      "avg_sal": 135100.84,
+      "applicants": 215860
+    }
+  ],
+  "experience_distribution": [
+    {
+      "level": "Lead / Principal",
+      "jobs": 463,
+      "avg_sal": 239317.73,
+      "avg_applicants": 236.9
+    },
+    {
+      "level": "Senior",
+      "jobs": 3355,
+      "avg_sal": 171859.48,
+      "avg_applicants": 224.2
+    },
+    {
+      "level": "Mid-Senior",
+      "jobs": 3768,
+      "avg_sal": 120726.48,
+      "avg_applicants": 228.2
+    },
+    {
+      "level": "Entry",
+      "jobs": 922,
+      "avg_sal": 74582.09,
+      "avg_applicants": 229.8
+    }
+  ],
+  "top_companies": [
+    {
+      "company": "Databricks",
+      "industry": "Cloud & AI Software",
+      "rating": 4.6,
+      "jobs": 369,
+      "avg_comp": 140990.84
+    },
+    {
+      "company": "NovoTech Solutions",
+      "industry": "Consulting & Services",
+      "rating": 3.6,
+      "jobs": 365,
+      "avg_comp": 143844.5
+    },
+    {
+      "company": "Stripe",
+      "industry": "Fintech",
+      "rating": 4.2,
+      "jobs": 360,
+      "avg_comp": 143580.01
+    },
+    {
+      "company": "Microsoft",
+      "industry": "Technology",
+      "rating": 4.3,
+      "jobs": 357,
+      "avg_comp": 148174.24
+    },
+    {
+      "company": "Shopify",
+      "industry": "E-commerce Tech",
+      "rating": 4.2,
+      "jobs": 355,
+      "avg_comp": 140783.02
+    },
+    {
+      "company": "Netflix",
+      "industry": "Media & Entertainment",
+      "rating": 4.3,
+      "jobs": 352,
+      "avg_comp": 140239.92
+    },
+    {
+      "company": "DataDog",
+      "industry": "Monitoring & Cloud",
+      "rating": 4.4,
+      "jobs": 349,
+      "avg_comp": 143742.41
+    },
+    {
+      "company": "Walmart Global Tech",
+      "industry": "Retail & E-commerce",
+      "rating": 3.8,
+      "jobs": 344,
+      "avg_comp": 145097.81
+    }
+  ]
+}

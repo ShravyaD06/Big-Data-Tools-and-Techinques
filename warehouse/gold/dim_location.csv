@@ -1,0 +1,24 @@
+location_key,city,country,region,is_remote_friendly
+1,Remote,Canada,North America,1
+2,Remote,Worldwide,Global Remote,1
+3,Remote,India,Asia-Pacific,1
+4,Remote,USA,North America,1
+5,Remote,Germany,Europe,1
+6,Austin,USA,North America,0
+7,San Jose,USA,North America,0
+8,Remote,United Kingdom,Europe,1
+9,New York,USA,North America,0
+10,London,United Kingdom,Europe,0
+11,Chicago,USA,North America,0
+12,Hyderabad,India,Asia-Pacific,0
+13,Berlin,Germany,Europe,0
+14,San Francisco,USA,North America,0
+15,Bengaluru,India,Asia-Pacific,0
+16,Vancouver,Canada,North America,0
+17,Sydney,Other,International,0
+18,Singapore,Other,International,0
+19,Seattle,USA,North America,0
+20,Boston,USA,North America,0
+21,Toronto,Canada,North America,0
+22,Pune,India,Asia-Pacific,0
+23,Dublin,Other,International,0

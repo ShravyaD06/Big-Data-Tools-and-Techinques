@@ -1,0 +1,56 @@
+skill_key,skill_name,skill_category
+1,Python,Programming Languages
+2,Kafka,Big Data & Distributed Systems
+3,Apache Spark,Big Data & Distributed Systems
+4,PostgreSQL,Databases & Warehousing
+5,AWS,Cloud & DevOps
+6,Scala,Programming Languages
+7,Flink,Big Data & Distributed Systems
+8,Scikit-Learn,Tools & Frameworks
+9,Akka,Tools & Frameworks
+10,Kubernetes,Cloud & DevOps
+11,Docker,Cloud & DevOps
+12,Microservices,Tools & Frameworks
+13,Java,Programming Languages
+14,Distributed Systems,Tools & Frameworks
+15,Redis,Tools & Frameworks
+16,CI/CD,Tools & Frameworks
+17,Azure,Tools & Frameworks
+18,Excel,Tools & Frameworks
+19,Looker,Tools & Frameworks
+20,Tableau,Analytics & BI
+21,Data Modeling,Tools & Frameworks
+22,Snowflake,Databases & Warehousing
+23,AWS SageMaker,Tools & Frameworks
+24,PowerBI,Analytics & BI
+25,Git,Tools & Frameworks
+26,Prometheus,Tools & Frameworks
+27,Linux,Tools & Frameworks
+28,Ansible,Tools & Frameworks
+29,PyTorch,AI & Data Science
+30,R,Tools & Frameworks
+31,Pandas,Tools & Frameworks
+32,Machine Learning,AI & Data Science
+33,PySpark,Tools & Frameworks
+34,TensorFlow,AI & Data Science
+35,Google BigQuery,Tools & Frameworks
+36,Cloud Security,Tools & Frameworks
+37,Statistics,Tools & Frameworks
+38,Deep Learning,AI & Data Science
+39,MLflow,Tools & Frameworks
+40,Delta Lake,Big Data & Distributed Systems
+41,Airflow,Big Data & Distributed Systems
+42,dbt,Tools & Frameworks
+43,Databricks,Big Data & Distributed Systems
+44,Hadoop,Big Data & Distributed Systems
+45,Hive,Big Data & Distributed Systems
+46,SQL,Databases & Warehousing
+47,Splunk,Tools & Frameworks
+48,SIEM,Tools & Frameworks
+49,Cybersecurity,Tools & Frameworks
+50,Network Security,Tools & Frameworks
+51,Bash,Tools & Frameworks
+52,GCP,Tools & Frameworks
+53,REST APIs,Tools & Frameworks
+54,NoSQL,Tools & Frameworks
+55,Terraform,Cloud & DevOps

@@ -1,0 +1,39 @@
+role_key,job_title,role_category,seniority_level
+1,Junior Data Engineer,Data Engineering,Entry
+2,Full Stack Software Engineer,Software Engineering,Mid-Senior
+3,Senior Distributed Systems Engineer,Software Engineering,Senior
+4,Senior Business Intelligence Analyst,Data Analytics,Senior
+5,Junior Data Analyst,Data Analytics,Entry
+6,Lead Devops / Sre Engineer,Cloud & DevOps,Senior
+7,Principal Ai Research Scientist,Data Science,Senior
+8,Senior Machine Learning Engineer,Data Science,Senior
+9,Senior Spark & Scala Engineer,Data Engineering,Senior
+10,Big Data Engineer,Data Engineering,Mid-Senior
+11,Cloud Platform Engineer,Cloud & DevOps,Mid-Senior
+12,Streaming Systems Engineer,Data Engineering,Senior
+13,Backend Scala Developer,Software Engineering,Mid-Senior
+14,Lead Streaming Systems Engineer,Data Engineering,Senior
+15,Associate Data Scientist,Data Science,Mid-Senior
+16,Associate Cybersecurity Data Analyst,Security,Mid-Senior
+17,Ai Research Scientist,Data Science,Senior
+18,Lead Data Architect,Data Engineering,Lead / Principal
+19,Associate Backend Scala Developer,Software Engineering,Mid-Senior
+20,Associate Mlops Engineer,Data Science,Mid-Senior
+21,Senior Devops / Sre Engineer,Cloud & DevOps,Senior
+22,Associate Cloud Platform Engineer,Cloud & DevOps,Mid-Senior
+23,Cybersecurity Data Analyst,Security,Mid-Senior
+24,Data Scientist,Data Science,Mid-Senior
+25,Data Pipeline Engineer,Data Engineering,Mid-Senior
+26,Senior Ai Research Scientist,Data Science,Senior
+27,Lead Ai Research Scientist,Data Science,Senior
+28,Devops / Sre Engineer,Cloud & DevOps,Senior
+29,Associate Data Pipeline Engineer,Data Engineering,Mid-Senior
+30,Staff Streaming Systems Engineer,Data Engineering,Senior
+31,Principal Streaming Systems Engineer,Data Engineering,Senior
+32,Staff Devops / Sre Engineer,Cloud & DevOps,Senior
+33,Associate Full Stack Software Engineer,Software Engineering,Mid-Senior
+34,Mlops Engineer,Data Science,Mid-Senior
+35,Principal Devops / Sre Engineer,Cloud & DevOps,Senior
+36,Associate Big Data Engineer,Data Engineering,Mid-Senior
+37,Senior Streaming Systems Engineer,Data Engineering,Senior
+38,Staff Ai Research Scientist,Data Science,Senior

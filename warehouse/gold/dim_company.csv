@@ -1,0 +1,31 @@
+company_key,company_name,industry,company_size,rating
+1,Anthropic,AI Research,201-500 employees,4.8
+2,Morgan Stanley,Banking & Financial Services,5000+ employees,4.0
+3,Google Cloud,Technology,5000+ employees,4.4
+4,Airbnb,Hospitality & Tech,5000+ employees,4.2
+5,Spotify,Media & Entertainment,1001-5000 employees,4.4
+6,Amazon Web Services,Cloud Infrastructure,5000+ employees,4.1
+7,DataDog,Monitoring & Cloud,1001-5000 employees,4.4
+8,Databricks,Cloud & AI Software,5000+ employees,4.6
+9,Cognizant,IT Consulting,5000+ employees,3.6
+10,Apex Systems,IT Services,5000+ employees,3.7
+11,Netflix,Media & Entertainment,5000+ employees,4.3
+12,Shopify,E-commerce Tech,5000+ employees,4.2
+13,HashiCorp,Cloud Infrastructure,1001-5000 employees,4.1
+14,FinVanguard Analytics,Fintech Startup,51-200 employees,4.0
+15,Palantir Technologies,Enterprise Analytics,1001-5000 employees,3.9
+16,JPMorgan Chase,Banking & Financial Services,5000+ employees,3.9
+17,Target,Retail & Supply Chain,5000+ employees,3.7
+18,Coinbase,Fintech / Crypto,1001-5000 employees,3.8
+19,Scale AI,AI & Machine Learning,501-1000 employees,4.3
+20,Uber Technologies,Transportation & Tech,5000+ employees,4.0
+21,Stripe,Fintech,5000+ employees,4.2
+22,NovoTech Solutions,Consulting & Services,51-200 employees,3.6
+23,Snowflake Computing,Cloud & AI Software,1001-5000 employees,4.5
+24,Nexis Health AI,Healthcare Tech,51-200 employees,4.1
+25,Walmart Global Tech,Retail & E-commerce,5000+ employees,3.8
+26,Confluent,Enterprise Software,1001-5000 employees,4.3
+27,OpenAI,AI Research,501-1000 employees,4.7
+28,Moderna,Biotech & Pharma,1001-5000 employees,4.1
+29,Microsoft,Technology,5000+ employees,4.3
+30,CVS Health,Healthcare & Analytics,5000+ employees,3.5
